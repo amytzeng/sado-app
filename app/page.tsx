@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "sonner";
 
 interface Todo {
   id: number;
@@ -17,6 +18,7 @@ export default function Home() {
     if (!text) return;
     setTodos([...todos, { id: Date.now(), text, done: false }]);
     setInput("");
+    toast.success("Todo added successfully!!!!!");
   }
 
   function toggleTodo(id: number) {
